@@ -24,4 +24,20 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
+## Artifacts
+
+### Sheru Shield AI (`artifacts/sheru-shield`)
+- **Type**: Expo mobile app
+- **Theme**: Bright orange/yellow/red, fun scam detector with Sheru the tiger mascot
+- **Screens**:
+  - Home (`app/(tabs)/index.tsx`) — 5 feature buttons
+  - Scan (`app/scan.tsx`) — text paste & analysis
+  - Voice (`app/voice.tsx`) — speech recognition + TTS
+  - Website Check (`app/website.tsx`) — URL analysis
+  - Game (`app/game.tsx`) — scam/safe quiz with score
+  - Protection Mode (`app/protection.tsx`) — activation + call simulation + timed alerts
+- **State**: React Context (`context/AppContext.tsx`) with AsyncStorage-free local state
+- **Analysis**: Keyword-based risk scoring (scam/suspicious/safe)
+- **Language**: Hindi + English bilingual UI
+
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.

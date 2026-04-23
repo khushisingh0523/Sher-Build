@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "QhOPBG67nCCb-tUpLw_Ca"
+uri = "file://artifacts/sheru-shield/assets/images/icon.png"
+type = "image"
+title = "sheru tiger mascot icon"
+
+[[generated]]
+id = "MjzpQh7L-6gUXMZrt8EV1"
+uri = "file://artifacts/sheru-shield/assets/images/sheru-hero.png"
+type = "image"
+title = "sheru shield hero mascot"

@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "Sheru Shield AI"
+version = "1.0.0"
+id = "artifacts/sheru-shield"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 24404
+
+[services.development]
+run = "pnpm --filter @workspace/sheru-shield run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sheru-shield", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/sheru-shield", "run", "serve" ]
+
+[services.env]
+PORT = "24404"
+BASE_PATH = "/"

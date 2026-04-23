@@ -1,0 +1,196 @@
+Build a complete full-stack web application called **“Sheru Shield AI 🐯”** using Python (Flask) for backend and HTML, CSS, JavaScript for frontend.
+
+The app must be fully functional, smooth, beginner-friendly, and easy to use for both literate and illiterate users. Keep UI simple, colorful, playful, and accessible.
+
+---
+
+## 🎯 CORE CONCEPT:
+
+This app is a **playful AI scam detection and protection system** that:
+
+* detects scams in messages, links, and media
+* simulates real-time phone protection
+* educates users using stories and voice
+* includes a fun game mode
+
+---
+
+## 🛠 TECH STACK:
+
+* Backend: Python Flask
+* Frontend: HTML, CSS, JavaScript
+* Use fetch API for communication
+* No complex external dependencies (keep lightweight)
+
+---
+
+## 📁 PROJECT STRUCTURE:
+
+* app.py
+* /templates/index.html
+* /static/style.css
+* /static/script.js
+
+---
+
+## 🎨 UI REQUIREMENTS:
+
+* Bright, playful theme (yellow/orange/red)
+* Large buttons with icons/emojis
+* Minimal text, easy language (Hindi + English mix)
+* Cartoon character “Sheru 🐯” used in alerts and messages
+* Responsive layout (mobile-friendly)
+
+---
+
+## 🏠 HOME PAGE:
+
+Display 5 main buttons:
+
+1. 📸 Scan Anything
+2. 🎤 Voice Input
+3. 🌐 Check Website
+4. 🎮 Play Game
+5. 🔒 Activate Protection Mode
+
+---
+
+## 📸 SCAN FEATURE:
+
+Allow users to:
+
+* Paste text
+* Upload image (basic preview only is fine)
+
+When user clicks analyze:
+Send data to backend and return:
+
+* Trust Level: SAFE / SUSPICIOUS / SCAM
+* Color indicator (green/orange/red)
+* Simple explanation (Hindi + English)
+* Short story explaining consequences
+
+Display result clearly with big text and colors.
+
+---
+
+## 🧠 BACKEND LOGIC:
+
+Create a function that:
+
+* checks keywords like: “OTP”, “urgent”, “bank”, “click”, “win”, “money”
+* assigns a risk score
+* returns:
+  result, color, message, story
+
+---
+
+## 🎤 VOICE FEATURE:
+
+* Add microphone button
+* Convert speech to text (browser API)
+* Send text for analysis
+* Speak result using text-to-speech (Hindi voice)
+
+---
+
+## 🌐 WEBSITE CHECK:
+
+* Input box for URL
+* Analyze using keyword logic
+* Return trust result
+
+---
+
+## 🔒 PROTECTION MODE (IMPORTANT):
+
+When user activates:
+
+* Show message: “Sheru is protecting you 🐯”
+
+* After 5–8 seconds trigger a popup/notification:
+  “🚨 Sheru Alert! Suspicious activity detected!”
+
+* When clicked:
+  auto-open result section with a sample scam message
+
+Use setTimeout + alert or notification API.
+
+---
+
+## 📞 CALL SCAM SIMULATION:
+
+Add a button:
+“Simulate Incoming Call”
+
+When clicked:
+
+* Show fake incoming call UI
+
+* Then show Sheru message:
+  “Unknown number detected, checking…”
+
+* Display result:
+  SAFE or SCAM
+
+---
+
+## 🎮 GAME MODE:
+
+Create simple game:
+
+* Show a message
+* Buttons: “Scam” or “Safe”
+* Show correct answer + explanation
+* Add score counter
+
+---
+
+## 🐯 CHARACTER (VERY IMPORTANT):
+
+Use Sheru personality in messages:
+Examples:
+
+* “Arre ruk jao! Yeh suspicious lag raha hai 👀”
+* “Safe hai, tension mat lo 👍”
+* “Yeh scam ho sakta hai, careful raho!”
+
+---
+
+## 🎨 RESULT DISPLAY:
+
+* Big colored heading
+* Sheru message
+* Story section
+* Optional voice playback
+
+---
+
+## ⚡ PERFORMANCE:
+
+* No lag
+* Clean code
+* Proper error handling
+* If no input → show friendly message
+
+---
+
+## 🧩 EXTRA:
+
+* Add simple animations (button hover, fade in)
+* Keep everything smooth and responsive
+* Avoid crashes and undefined errors
+
+---
+
+## 🎯 FINAL GOAL:
+
+The app should feel like:
+
+* a **fun game**
+* a **helpful scam detector**
+* a **smart AI bodyguard**
+
+---
+
+Make sure the app runs correctly using Flask, all buttons work, and there are no broken features.
