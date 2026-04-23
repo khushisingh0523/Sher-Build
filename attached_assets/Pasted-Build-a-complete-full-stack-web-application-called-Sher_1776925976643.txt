@@ -1,0 +1,305 @@
+Build a complete full-stack web application called **“Sheru Shield AI 🐯”** using Python Flask (backend) and HTML, CSS, JavaScript (frontend).
+
+The app must be fully functional, smooth, visually engaging, beginner-friendly, and accessible for both literate and illiterate users.
+
+---
+
+# 🎯 CORE IDEA:
+
+This is a **ChatGPT-style AI scam detection + learning + gaming + protection system**.
+
+The app should:
+
+* Detect scams (text, links, images, audio, video)
+* Teach users through **animated character-based learning**
+* Test knowledge using **interactive games**
+* Simulate **real-time protection**
+* Feel like a **fun AI companion**
+
+---
+
+# 🧠 MAIN UI (CHATGPT STYLE):
+
+* Top: “🐯 Sheru Shield AI”
+* Middle: Chat conversation area (like ChatGPT)
+* Bottom: Input box + upload options
+* Messages appear in chat bubbles
+
+---
+
+# 📥 INPUT OPTIONS (BELOW CHAT):
+
+* 📸 Upload Image
+* 🎤 Record/Upload Audio
+* 🎥 Upload Video
+* 📝 Paste Text/SMS
+* 🌐 Paste Link
+* 📞 Enter Phone Number / Call Data
+
+---
+
+# 🧠 RESPONSE FLOW (VERY IMPORTANT)
+
+When user inputs anything:
+
+---
+
+## 🔍 STEP 1: DETECTION
+
+* Analyze content using keyword logic
+* Show:
+
+  👉 Risk Meter (animated)
+
+  * 🟢 SAFE
+  * 🟡 SUSPICIOUS
+  * 🔴 SCAM
+
+---
+
+## 🐯 STEP 2: SHERU RESPONSE
+
+Friendly message:
+
+Examples:
+
+* “Arre ruk jao! Yeh suspicious lag raha hai 👀”
+* “Yeh scam ho sakta hai, careful raho!”
+* “Safe hai, tension mat lo 👍”
+
+---
+
+## 🎭 STEP 3: ANIMATED LEARNING WITH CHARACTERS (VERY IMPORTANT)
+
+Instead of plain text, create a **mini animated story using characters**.
+
+### Characters:
+
+* 🐯 Sheru (protector)
+* 🧑 User (victim)
+* 🕵️ Scammer
+
+---
+
+### Show story in steps (like animation using JS):
+
+Example:
+
+👉 Scene 1:
+Scammer: “Congratulations! You won ₹50,000!”
+
+👉 Scene 2:
+User: “Really? What should I do?”
+
+👉 Scene 3:
+Scammer: “Send OTP quickly!”
+
+👉 Scene 4:
+Sheru jumps in:
+“STOP! Yeh scam hai!”
+
+---
+
+### Use:
+
+* Speech bubbles
+* Fade/slide animations
+* Emoji expressions
+
+Make it FUN + EDUCATIONAL
+
+---
+
+## 🧠 STEP 4: TEACHING
+
+After story:
+
+Explain:
+
+* Type of scam
+* How it works
+* How to avoid it
+
+Use simple Hindi + English.
+
+---
+
+## 🎮 STEP 5: GAME (MATCH LEARNING STORY)
+
+Immediately after learning:
+
+👉 Show a mini-game based on SAME STORY
+
+---
+
+### Game Format:
+
+Example:
+
+Question:
+“What did scammer ask for?”
+
+Options:
+
+* OTP ✅
+* Address
+* Name
+
+---
+
+OR
+
+“Is this message safe or scam?”
+
+---
+
+### Add:
+
+* Score counter
+* Instant feedback
+* Character reactions
+
+---
+
+### Character reactions:
+
+* Sheru: “Sahi pakde! 😎”
+* Scammer: “Oh no 😤”
+
+---
+
+## 🎮 EXTRA GAME TAB
+
+If user hasn’t uploaded anything:
+
+👉 Show:
+“🎮 Learn & Play”
+
+* Random scam scenarios
+* Character-based stories
+* Same type of logical game
+
+---
+
+# 🔒 PROTECTION MODE
+
+Toggle:
+👉 “Activate Protection Mode”
+
+When ON:
+
+* Show:
+  “🐯 Sheru is protecting your phone”
+
+* After few seconds:
+  🚨 Popup:
+  “Suspicious activity detected!”
+
+* Auto-trigger:
+
+  * Chat message
+  * Detection
+  * Learning + Game
+
+---
+
+# 📞 CALL SCAM SIMULATION
+
+* Fake incoming call screen
+* Sheru checks
+* Shows result
+
+---
+
+# 📊 RESULT UI
+
+Every result must show:
+
+* Risk meter
+* Sheru message
+* Animated story
+* Game
+
+---
+
+# 🎤 VOICE FEATURES
+
+* Speech-to-text (user input)
+* Text-to-speech (Sheru speaks)
+
+---
+
+# 🧩 BACKEND LOGIC
+
+* Keyword detection:
+  OTP, urgent, bank, click, win, money, loan
+
+* Assign risk score
+
+* Return:
+  result, color, message, story
+
+---
+
+# 🎨 DESIGN
+
+* Bright colors (yellow/orange/red)
+* Chat bubbles
+* Smooth animations
+* Cartoon character feel
+
+---
+
+# ⚡ PERFORMANCE
+
+* Fast loading
+* No errors
+* Smooth animations
+* Proper input validation
+
+---
+
+# 🐯 CHARACTER PERSONALITY
+
+Sheru:
+
+* Friendly
+* Funny
+* Protective
+
+Scammer:
+
+* Trickster tone
+
+User:
+
+* Curious/innocent
+
+---
+
+# 🎯 FINAL EXPERIENCE
+
+The app should feel like:
+
+👉 ChatGPT + Cartoon + Game + Security App
+
+User should:
+
+* Enjoy learning
+* Understand scams
+* Feel protected
+
+---
+
+# 🚀 FINAL REQUIREMENT
+
+Ensure:
+
+* All features work
+* Chat system works
+* Learning animation works
+* Game matches learning
+* No crashes
+* Fully runnable Flask app
+
+---

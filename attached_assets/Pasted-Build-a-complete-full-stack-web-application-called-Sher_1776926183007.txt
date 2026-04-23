@@ -1,0 +1,272 @@
+Build a complete full-stack web application called **“Sheru Shield AI 🐯”** using Python Flask (backend) and HTML, CSS, JavaScript (frontend).
+
+The app must be fully functional, smooth, error-free, beginner-friendly, and accessible for both literate and illiterate users. The UI should be simple, colorful, playful, and intuitive with bilingual support (Hindi + English).
+
+---
+
+## 🎯 CORE IDEA:
+
+This app is a **ChatGPT-style AI scam detection + learning + protection system** that:
+
+* Detects scams in messages, links, images, audio, and videos
+* Educates users through **animated character-based learning**
+* Tests user knowledge through **interactive games**
+* Simulates **real-time scam protection**
+* Works like a **friendly AI assistant**
+
+---
+
+## 🧠 MAIN UI DESIGN (CHATGPT STYLE):
+
+### Layout:
+
+* Top: “🐯 Sheru Shield AI”
+* Center: Chat conversation area (chat bubbles like ChatGPT)
+* Bottom: Input box (type or speak)
+* Below input: Upload & action buttons
+
+---
+
+## 📥 INPUT OPTIONS (ICONS BELOW CHAT):
+
+* 📸 Upload Image
+* 🎤 Record / Upload Audio
+* 🎥 Upload Video
+* 📝 Paste Text / Message
+* 🌐 Paste Website Link
+* 📞 Enter Phone Number / Call Recording
+
+---
+
+## 💬 CHAT SYSTEM:
+
+* User interacts like ChatGPT
+* Sheru replies in chat bubbles
+* Auto-scroll conversation
+* Simple Hindi + English mix
+
+---
+
+## 🧠 RESPONSE FLOW (VERY IMPORTANT):
+
+### 1️⃣ DETECTION:
+
+* Analyze input using keyword logic
+* Output:
+
+  * Risk Level: SAFE / SUSPICIOUS / SCAM
+  * Animated Risk Meter (Green / Yellow / Red)
+
+---
+
+### 2️⃣ SHERU MESSAGE:
+
+Use playful tone:
+
+* “Arre ruk jao! Yeh suspicious lag raha hai 👀”
+* “Yeh scam ho sakta hai, careful raho!”
+* “Safe hai, tension mat lo 👍”
+
+---
+
+### 3️⃣ 🎬 ANIMATED LEARNING WITH CHARACTERS (IMPORTANT)
+
+After detection, show a **mini animated learning scene** using characters:
+
+### Characters:
+
+* 🐯 Sheru (protector)
+* 🧑 User (victim)
+* 🕵️ Scammer (funny but suspicious)
+
+---
+
+### Learning Scene (animated style using UI elements):
+
+Show step-by-step like a video:
+
+* Scene 1: Scammer sends message
+* Scene 2: User gets confused
+* Scene 3: Sheru explains danger
+* Scene 4: Outcome (loss or safe decision)
+
+Use:
+
+* Animated chat bubbles
+* Character icons
+* Smooth transitions (fade/slide)
+
+---
+
+### Teaching Content:
+
+Explain:
+
+* Type of scam
+* How it works
+* How to avoid it
+
+In **simple Hindi + English**
+
+---
+
+### 4️⃣ 🎮 MATCHING GAME (IMPORTANT)
+
+After learning animation:
+
+👉 Automatically start a game related to THAT scam
+
+---
+
+### Game Design:
+
+* Show new scenario (similar to learning)
+* Characters included (Sheru + scammer)
+* Ask:
+  “Is this scam or safe?”
+
+Buttons:
+
+* ❌ Scam
+* ✅ Safe
+
+---
+
+### Game Logic:
+
+* Must match the learning content
+* If user is correct → reward
+* If wrong → explain again
+
+Add:
+
+* Score system
+* Fun feedback:
+
+  * “Sheru proud of you! 🐯🎉”
+  * “Oops! Try again 😅”
+
+---
+
+## 🎮 EXTRA GAME TAB:
+
+If no input:
+
+👉 “🎮 Learn & Play”
+
+* Random scam scenarios
+* Character-based
+* Same logic + scoring
+
+---
+
+## 🔒 PROTECTION MODE (SIMULATED):
+
+Toggle: “Activate Protection Mode”
+
+When ON:
+
+* Show:
+  “🐯 Sheru is protecting your phone”
+
+* After 5–8 sec:
+  Popup:
+
+  “🚨 Sheru Alert! Suspicious activity detected!”
+
+* Auto-fill scam message
+
+* Auto-run detection + learning + game
+
+---
+
+## 📞 CALL SCAM SIMULATION:
+
+* Fake incoming call UI
+* Sheru checks first
+* Result shown:
+  SAFE or SCAM
+
+---
+
+## 🎤 VOICE FEATURES:
+
+* Speech-to-text (user speaks)
+* Text-to-speech (Sheru replies in Hindi)
+
+---
+
+## 🧩 BACKEND LOGIC:
+
+* Detect keywords:
+  “OTP”, “urgent”, “bank”, “click”, “win”, “money”, “loan”
+* Assign risk score
+* Return:
+  result, color, message, story
+
+---
+
+## 🎨 DESIGN REQUIREMENTS:
+
+* Bright playful colors (yellow/orange/red)
+* Rounded UI
+* Chat bubbles
+* Character emojis/icons
+* Smooth animations (fade, slide)
+* Mobile responsive
+
+---
+
+## 🌐 LANGUAGE SUPPORT:
+
+* Mix of Hindi + English (Hinglish)
+* Simple words
+* Easy for illiterate users
+
+---
+
+## ⚡ PERFORMANCE:
+
+* No lag
+* No crashes
+* Proper error handling
+* If no input → friendly message
+* Clean code structure
+
+---
+
+## 🐯 CHARACTER PERSONALITY:
+
+Sheru must feel:
+
+* Friendly
+* Funny
+* Protective
+
+---
+
+## 🎯 FINAL EXPERIENCE:
+
+App should feel like:
+
+* ChatGPT + Cartoon Learning App + Game + Security Tool
+
+User should:
+
+* Enjoy learning
+* Understand scams easily
+* Feel protected
+* Stay engaged
+
+---
+
+## 🚀 FINAL REQUIREMENTS:
+
+* Fully working Flask app
+* All features functional
+* No broken buttons
+* Smooth chat system
+* Working game + learning flow
+* No errors
+
+---
