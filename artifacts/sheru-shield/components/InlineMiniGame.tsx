@@ -11,6 +11,7 @@ import * as Haptics from "expo-haptics";
 import { GameQuestion, useApp } from "@/context/AppContext";
 
 const useNative = Platform.OS !== "web";
+const QUESTION_TIME = 60;
 
 interface InlineMiniGameProps {
   question: GameQuestion;
@@ -49,26 +50,92 @@ function playBeep(success: boolean) {
     const gain = ctx.createGain();
     osc.connect(gain);
     gain.connect(ctx.destination);
-    osc.frequency.value = success ? 880 : 220;
+    osc.frequency.value = success ? 880 : 200;
     osc.type = success ? "sine" : "sawtooth";
-    gain.gain.setValueAtTime(0.15, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
     osc.start(ctx.currentTime);
-    osc.stop(ctx.currentTime + 0.35);
+    osc.stop(ctx.currentTime + 0.4);
   } catch (_) {}
 }
 
-function QuizGame({ question, level }: { question: GameQuestion; level: string }) {
+function SheruReaction({ correct }: { correct: boolean }) {
+  const bounceAnim = useRef(new Animated.Value(0)).current;
+  const scaleAnim = useRef(new Animated.Value(0.5)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.spring(scaleAnim, { toValue: 1, friction: 5, useNativeDriver: useNative }),
+      Animated.sequence([
+        Animated.timing(bounceAnim, { toValue: -14, duration: 200, useNativeDriver: useNative }),
+        Animated.spring(bounceAnim, { toValue: 0, friction: 4, useNativeDriver: useNative }),
+      ]),
+    ]).start();
+  }, []);
+
+  return (
+    <Animated.View
+      style={[
+        reactionStyles.wrap,
+        { backgroundColor: correct ? "#0A2E0A" : "#2E1400" },
+        { transform: [{ scale: scaleAnim }, { translateY: bounceAnim }] },
+      ]}
+    >
+      <Text style={reactionStyles.sheruEmoji}>{correct ? "🐯" : "🐯"}</Text>
+      <View style={reactionStyles.textCol}>
+        <Text style={[reactionStyles.title, { color: correct ? "#69F0AE" : "#FFB74D" }]}>
+          {correct
+            ? "Sheru proud of you! 🎉"
+            : "Oops! Dobara try karo 😅"}
+        </Text>
+        <Text style={reactionStyles.sub}>
+          {correct
+            ? "Bilkul sahi! Tum scam pakad sakte ho!"
+            : "Koi baat nahi — practice se seekhoge!"}
+        </Text>
+      </View>
+    </Animated.View>
+  );
+}
+
+function QuizGame({ question }: { question: GameQuestion }) {
   const { addScore } = useApp();
   const [selected, setSelected] = useState<number | null>(null);
   const [answered, setAnswered] = useState(false);
-  const feedbackAnim = useRef(new Animated.Value(0)).current;
+  const [timeLeft, setTimeLeft] = useState(QUESTION_TIME);
+  const timerAnimRef = useRef<Animated.CompositeAnimation | null>(null);
+  const timerAnim = useRef(new Animated.Value(1)).current;
   const shakeAnim = useRef(new Animated.Value(0)).current;
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const isCorrect = selected === question.correctIndex;
 
+  useEffect(() => {
+    intervalRef.current = setInterval(() => {
+      setTimeLeft((t) => {
+        if (t <= 1) {
+          clearInterval(intervalRef.current!);
+          return 0;
+        }
+        return t - 1;
+      });
+    }, 1000);
+    timerAnimRef.current = Animated.timing(timerAnim, {
+      toValue: 0,
+      duration: QUESTION_TIME * 1000,
+      useNativeDriver: false,
+    });
+    timerAnimRef.current.start();
+    return () => {
+      clearInterval(intervalRef.current!);
+      timerAnimRef.current?.stop();
+    };
+  }, []);
+
   const handle = (idx: number) => {
     if (answered) return;
+    clearInterval(intervalRef.current!);
+    timerAnimRef.current?.stop();
     setSelected(idx);
     setAnswered(true);
     const correct = idx === question.correctIndex;
@@ -76,31 +143,49 @@ function QuizGame({ question, level }: { question: GameQuestion; level: string }
       addScore(10);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       playBeep(true);
-      Animated.spring(feedbackAnim, { toValue: 1, useNativeDriver: useNative }).start();
     } else {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
       playBeep(false);
       Animated.sequence([
-        Animated.timing(shakeAnim, { toValue: 8, duration: 60, useNativeDriver: useNative }),
-        Animated.timing(shakeAnim, { toValue: -8, duration: 60, useNativeDriver: useNative }),
+        Animated.timing(shakeAnim, { toValue: 9, duration: 60, useNativeDriver: useNative }),
+        Animated.timing(shakeAnim, { toValue: -9, duration: 60, useNativeDriver: useNative }),
         Animated.timing(shakeAnim, { toValue: 6, duration: 60, useNativeDriver: useNative }),
         Animated.timing(shakeAnim, { toValue: 0, duration: 60, useNativeDriver: useNative }),
       ]).start();
-      Animated.spring(feedbackAnim, { toValue: 1, useNativeDriver: useNative }).start();
     }
   };
+
+  const timerWidth = timerAnim.interpolate({ inputRange: [0, 1], outputRange: ["0%", "100%"] });
+  const timerColor = timerAnim.interpolate({
+    inputRange: [0, 0.3, 1],
+    outputRange: ["#EF5350", "#FF9800", "#4CAF50"],
+  });
 
   return (
     <View style={quizStyles.wrap}>
       <View style={quizStyles.header}>
         <Text style={quizStyles.tag}>🧠 Choose Safe Action</Text>
-        <View style={quizStyles.pointsBadge}>
-          <Text style={quizStyles.pointsText}>+10 ⭐</Text>
-        </View>
+        {!answered && (
+          <Text style={quizStyles.timerText}>{timeLeft}s ⏱</Text>
+        )}
+        {!answered && (
+          <View style={quizStyles.pointsBadge}>
+            <Text style={quizStyles.pointsText}>+10 ⭐</Text>
+          </View>
+        )}
       </View>
+
+      {!answered && (
+        <View style={quizStyles.timerTrack}>
+          <Animated.View
+            style={[quizStyles.timerFill, { width: timerWidth, backgroundColor: timerColor as any }]}
+          />
+        </View>
+      )}
 
       <Animated.View style={{ transform: [{ translateX: shakeAnim }] }}>
         <View style={quizStyles.questionBox}>
+          <Text style={quizStyles.questionLabel}>❓ Sawaal:</Text>
           <Text style={quizStyles.questionText}>{question.question}</Text>
         </View>
       </Animated.View>
@@ -112,13 +197,9 @@ function QuizGame({ question, level }: { question: GameQuestion; level: string }
           let textColor = "#DDD";
           if (answered) {
             if (idx === question.correctIndex) {
-              bg = "#0A2E0A";
-              border = "#4CAF50";
-              textColor = "#69F0AE";
+              bg = "#0A2E0A"; border = "#4CAF50"; textColor = "#69F0AE";
             } else if (idx === selected && selected !== question.correctIndex) {
-              bg = "#2E0A0A";
-              border = "#EF5350";
-              textColor = "#FF8A80";
+              bg = "#2E0A0A"; border = "#EF5350"; textColor = "#FF8A80";
             }
           }
           return (
@@ -130,35 +211,21 @@ function QuizGame({ question, level }: { question: GameQuestion; level: string }
               activeOpacity={0.75}
             >
               <Text style={[quizStyles.optText, { color: textColor }]}>{opt}</Text>
-              {answered && idx === question.correctIndex && (
-                <Text style={quizStyles.optIcon}>✅</Text>
-              )}
-              {answered && idx === selected && selected !== question.correctIndex && (
-                <Text style={quizStyles.optIcon}>❌</Text>
-              )}
+              {answered && idx === question.correctIndex && <Text style={quizStyles.optIcon}>✅</Text>}
+              {answered && idx === selected && selected !== question.correctIndex && <Text style={quizStyles.optIcon}>❌</Text>}
             </TouchableOpacity>
           );
         })}
       </View>
 
       {answered && (
-        <Animated.View
-          style={[
-            quizStyles.feedback,
-            {
-              backgroundColor: isCorrect ? "#0A2E0A" : "#2E1A00",
-              opacity: feedbackAnim,
-              transform: [{ scale: feedbackAnim.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) }],
-            },
-          ]}
-        >
-          <Text style={[quizStyles.feedbackTitle, { color: isCorrect ? "#69F0AE" : "#FFB74D" }]}>
-            {isCorrect
-              ? "🐯 Ekdum sahi! Shaabaash! +10 ⭐"
-              : "🐯 Galat! Dhyan se padho aur seekho!"}
-          </Text>
-          <Text style={quizStyles.feedbackExpl}>{question.explanation}</Text>
-        </Animated.View>
+        <>
+          <SheruReaction correct={isCorrect} />
+          <View style={quizStyles.explanationBox}>
+            <Text style={quizStyles.explanationTitle}>📖 Explanation:</Text>
+            <Text style={quizStyles.explanationText}>{question.explanation}</Text>
+          </View>
+        </>
       )}
     </View>
   );
@@ -172,33 +239,34 @@ function ScamCatcherGame({ level }: { level: string }) {
   const [msgIdx, setMsgIdx] = useState(0);
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
-  const [answers, setAnswers] = useState<{ isScam: boolean; correct: boolean }[]>([]);
+  const [answeredCorrect, setAnsweredCorrect] = useState<boolean | null>(null);
+  const [allAnswers, setAllAnswers] = useState<boolean[]>([]);
   const [done, setDone] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(4);
+  const [timeLeft, setTimeLeft] = useState(QUESTION_TIME);
 
   const cardFade = useRef(new Animated.Value(0)).current;
   const cardSlide = useRef(new Animated.Value(-30)).current;
   const timerAnim = useRef(new Animated.Value(1)).current;
   const timerAnimRef = useRef<Animated.CompositeAnimation | null>(null);
-  const timerIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const animateCard = () => {
     cardFade.setValue(0);
     cardSlide.setValue(-30);
     Animated.parallel([
-      Animated.timing(cardFade, { toValue: 1, duration: 280, useNativeDriver: useNative }),
-      Animated.timing(cardSlide, { toValue: 0, duration: 280, useNativeDriver: useNative }),
+      Animated.timing(cardFade, { toValue: 1, duration: 300, useNativeDriver: useNative }),
+      Animated.timing(cardSlide, { toValue: 0, duration: 300, useNativeDriver: useNative }),
     ]).start();
   };
 
   const startTimer = () => {
-    setTimeLeft(4);
+    setTimeLeft(QUESTION_TIME);
     timerAnim.setValue(1);
-    if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
-    timerIntervalRef.current = setInterval(() => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    intervalRef.current = setInterval(() => {
       setTimeLeft((t) => {
         if (t <= 1) {
-          if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+          clearInterval(intervalRef.current!);
           handleAnswer(null);
           return 0;
         }
@@ -207,28 +275,28 @@ function ScamCatcherGame({ level }: { level: string }) {
     }, 1000);
     timerAnimRef.current = Animated.timing(timerAnim, {
       toValue: 0,
-      duration: 4000,
+      duration: QUESTION_TIME * 1000,
       useNativeDriver: false,
     });
     timerAnimRef.current.start();
+  };
+
+  const stopTimer = () => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    timerAnimRef.current?.stop();
   };
 
   useEffect(() => {
     if (done) return;
     animateCard();
     startTimer();
-    return () => {
-      if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
-      timerAnimRef.current?.stop();
-    };
+    return stopTimer;
   }, [msgIdx]);
 
   const handleAnswer = (tappedScam: boolean | null) => {
-    if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
-    timerAnimRef.current?.stop();
-
+    stopTimer();
     const msg = messages[msgIdx];
-    const correct = tappedScam === msg.isScam;
+    const correct = tappedScam !== null && tappedScam === msg.isScam;
 
     if (correct) {
       const pts = 10 + streak * 2;
@@ -239,54 +307,59 @@ function ScamCatcherGame({ level }: { level: string }) {
       playBeep(true);
     } else {
       setStreak(0);
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
-      playBeep(false);
-    }
-
-    setAnswers((prev) => [...prev, { isScam: msg.isScam, correct }]);
-
-    setTimeout(() => {
-      if (msgIdx + 1 >= messages.length) {
-        setDone(true);
-      } else {
-        setMsgIdx((i) => i + 1);
+      if (tappedScam !== null) {
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+        playBeep(false);
       }
-    }, 700);
+    }
+    setAnsweredCorrect(correct);
+    setAllAnswers((prev) => [...prev, correct]);
+  };
+
+  const goNext = () => {
+    setAnsweredCorrect(null);
+    if (msgIdx + 1 >= messages.length) {
+      setDone(true);
+    } else {
+      setMsgIdx((i) => i + 1);
+    }
   };
 
   const timerWidth = timerAnim.interpolate({ inputRange: [0, 1], outputRange: ["0%", "100%"] });
   const timerColor = timerAnim.interpolate({
-    inputRange: [0, 0.4, 1],
-    outputRange: ["#FF3333", "#FF9800", "#4CAF50"],
+    inputRange: [0, 0.3, 1],
+    outputRange: ["#EF5350", "#FF9800", "#4CAF50"],
   });
 
   if (done) {
-    const perfect = answers.every((a) => a.correct);
-    const correctCount = answers.filter((a) => a.correct).length;
+    const correctCount = allAnswers.filter(Boolean).length;
+    const perfect = correctCount === messages.length;
     return (
       <View style={catcherStyles.doneBox}>
         <Text style={catcherStyles.doneEmoji}>{perfect ? "🏆" : score >= 30 ? "🐯" : "📚"}</Text>
         <Text style={catcherStyles.doneTitle}>
-          {perfect ? "Perfect! Sheru proud hai!" : score >= 30 ? "Bahut badhiya!" : "Seekhte raho!"}
+          {perfect ? "🐯 Sheru proud of you! Perfect score! 🎉" : score >= 30 ? "🐯 Bahut badhiya kiya!" : "📚 Seekhte raho, tum kar sakte ho!"}
         </Text>
         <Text style={catcherStyles.doneScore}>
           {correctCount}/{messages.length} sahi • {score} ⭐ jeete
         </Text>
         <View style={catcherStyles.answerRow}>
-          {answers.map((a, i) => (
-            <Text key={i} style={catcherStyles.answerDot}>
-              {a.correct ? "✅" : "❌"}
-            </Text>
+          {allAnswers.map((ok, i) => (
+            <Text key={i} style={catcherStyles.answerDot}>{ok ? "✅" : "❌"}</Text>
           ))}
         </View>
-        <Text style={catcherStyles.doneTip}>
-          🐯 Yaad raho: OTP, bank details, aur passwords kabhi share mat karo!
-        </Text>
+        <View style={catcherStyles.doneTip}>
+          <Text style={catcherStyles.doneTipText}>
+            🐯 Yaad raho: OTP, bank details, aur passwords kabhi bhi share mat karo!
+          </Text>
+        </View>
       </View>
     );
   }
 
   const msg = messages[msgIdx];
+  const isAnswered = answeredCorrect !== null;
+  const msgIsScam = msg.isScam;
 
   return (
     <View style={catcherStyles.wrap}>
@@ -302,58 +375,77 @@ function ScamCatcherGame({ level }: { level: string }) {
         </View>
       </View>
 
-      <Text style={catcherStyles.subtitle}>
-        Scam hai toh ❌ dabao, Safe hai toh ✅ dabao — jaldi!
-      </Text>
+      {!isAnswered && (
+        <>
+          <Text style={catcherStyles.subtitle}>
+            Scam hai toh ❌ dabao, Safe hai toh ✅ dabao
+          </Text>
+          <View style={catcherStyles.timerRow}>
+            <View style={catcherStyles.timerTrack}>
+              <Animated.View
+                style={[catcherStyles.timerFill, { width: timerWidth, backgroundColor: timerColor as any }]}
+              />
+            </View>
+            <Text style={catcherStyles.timerText}>{timeLeft}s ⏱</Text>
+          </View>
+        </>
+      )}
 
-      {/* Timer bar */}
-      <View style={catcherStyles.timerTrack}>
-        <Animated.View
-          style={[catcherStyles.timerFill, { width: timerWidth, backgroundColor: timerColor as any }]}
-        />
-      </View>
-      <Text style={catcherStyles.timerLabel}>⏱ {timeLeft}s</Text>
-
-      {/* Message card */}
       <Animated.View
         style={[
           catcherStyles.msgCard,
+          isAnswered && { borderColor: answeredCorrect ? "#4CAF50" : "#EF5350" },
           { opacity: cardFade, transform: [{ translateY: cardSlide }] },
         ]}
       >
         <Text style={catcherStyles.msgText}>{msg.text}</Text>
+        {isAnswered && (
+          <Text style={[catcherStyles.revealText, { color: msgIsScam ? "#FF6B6B" : "#69F0AE" }]}>
+            {msgIsScam ? "⚠️ Yeh SCAM tha!" : "✅ Yeh SAFE tha!"}
+          </Text>
+        )}
       </Animated.View>
 
-      {/* Answer buttons */}
-      <View style={catcherStyles.btnRow}>
-        <TouchableOpacity
-          style={catcherStyles.scamBtn}
-          onPress={() => handleAnswer(true)}
-          activeOpacity={0.8}
-        >
-          <Text style={catcherStyles.btnEmoji}>❌</Text>
-          <Text style={catcherStyles.btnLabel}>SCAM</Text>
-          <Text style={catcherStyles.btnHint}>Delete karo</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={catcherStyles.safeBtn}
-          onPress={() => handleAnswer(false)}
-          activeOpacity={0.8}
-        >
-          <Text style={catcherStyles.btnEmoji}>✅</Text>
-          <Text style={catcherStyles.btnLabel}>SAFE</Text>
-          <Text style={catcherStyles.btnHint}>Rakh lo</Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* Previous answers */}
-      {answers.length > 0 && (
-        <View style={catcherStyles.historyRow}>
-          {answers.map((a, i) => (
-            <Text key={i} style={catcherStyles.historyDot}>
-              {a.correct ? "✅" : "❌"}
+      {!isAnswered ? (
+        <View style={catcherStyles.btnRow}>
+          <TouchableOpacity
+            style={catcherStyles.scamBtn}
+            onPress={() => handleAnswer(true)}
+            activeOpacity={0.8}
+          >
+            <Text style={catcherStyles.btnEmoji}>❌</Text>
+            <Text style={catcherStyles.btnLabel}>SCAM</Text>
+            <Text style={catcherStyles.btnHint}>Delete karo</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={catcherStyles.safeBtn}
+            onPress={() => handleAnswer(false)}
+            activeOpacity={0.8}
+          >
+            <Text style={catcherStyles.btnEmoji}>✅</Text>
+            <Text style={catcherStyles.btnLabel}>SAFE</Text>
+            <Text style={catcherStyles.btnHint}>Rakh lo</Text>
+          </TouchableOpacity>
+        </View>
+      ) : (
+        <>
+          <SheruReaction correct={answeredCorrect!} />
+          <TouchableOpacity
+            style={catcherStyles.nextBtn}
+            onPress={goNext}
+            activeOpacity={0.8}
+          >
+            <Text style={catcherStyles.nextBtnText}>
+              {msgIdx + 1 >= messages.length ? "🏁 Finish" : "⏭ Agla Sawaal"}
             </Text>
+          </TouchableOpacity>
+        </>
+      )}
+
+      {allAnswers.length > 0 && (
+        <View style={catcherStyles.historyRow}>
+          {allAnswers.map((ok, i) => (
+            <Text key={i} style={catcherStyles.historyDot}>{ok ? "✅" : "❌"}</Text>
           ))}
         </View>
       )}
@@ -370,7 +462,7 @@ export function InlineMiniGame({ question, level }: InlineMiniGameProps) {
   return (
     <View style={styles.container}>
       {gameType === "quiz" ? (
-        <QuizGame question={question} level={level} />
+        <QuizGame question={question} />
       ) : (
         <ScamCatcherGame level={level} />
       )}
@@ -393,10 +485,27 @@ const styles = StyleSheet.create({
   },
 });
 
+const reactionStyles = StyleSheet.create({
+  wrap: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    borderRadius: 16,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: "#333",
+  },
+  sheruEmoji: { fontSize: 38 },
+  textCol: { flex: 1, gap: 4 },
+  title: { fontSize: 15, fontWeight: "800" },
+  sub: { fontSize: 13, color: "#AAA", lineHeight: 18 },
+});
+
 const quizStyles = StyleSheet.create({
   wrap: { padding: 16, gap: 12 },
-  header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  tag: { fontSize: 15, fontWeight: "800", color: "#FFD700" },
+  header: { flexDirection: "row", alignItems: "center", gap: 8 },
+  tag: { fontSize: 15, fontWeight: "800", color: "#FFD700", flex: 1 },
+  timerText: { fontSize: 13, color: "#FF9800", fontWeight: "700" },
   pointsBadge: {
     backgroundColor: "#FFD700",
     paddingHorizontal: 10,
@@ -404,64 +513,55 @@ const quizStyles = StyleSheet.create({
     borderRadius: 12,
   },
   pointsText: { fontSize: 12, fontWeight: "800", color: "#000" },
+  timerTrack: { height: 5, backgroundColor: "#222", borderRadius: 3, overflow: "hidden" },
+  timerFill: { height: 5, borderRadius: 3 },
   questionBox: {
     backgroundColor: "#1A1A2E",
     borderRadius: 14,
-    padding: 14,
+    padding: 16,
     borderWidth: 1,
     borderColor: "#2A2A4E",
+    gap: 6,
   },
-  questionText: { fontSize: 15, fontWeight: "700", color: "#EEE", lineHeight: 22 },
-  options: { gap: 8 },
+  questionLabel: { fontSize: 12, color: "#888", fontWeight: "600" },
+  questionText: { fontSize: 16, fontWeight: "700", color: "#EEE", lineHeight: 24 },
+  options: { gap: 9 },
   option: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    borderRadius: 12,
+    borderRadius: 13,
     borderWidth: 1.5,
-    paddingVertical: 13,
+    paddingVertical: 14,
     paddingHorizontal: 16,
   },
   optText: { fontSize: 14, fontWeight: "600", flex: 1 },
   optIcon: { fontSize: 18, marginLeft: 8 },
-  feedback: {
-    borderRadius: 14,
+  explanationBox: {
+    backgroundColor: "#111",
+    borderRadius: 12,
     padding: 14,
     gap: 6,
     borderWidth: 1,
-    borderColor: "#333",
+    borderColor: "#2A2A2A",
   },
-  feedbackTitle: { fontSize: 15, fontWeight: "800" },
-  feedbackExpl: { fontSize: 13, color: "#BBB", lineHeight: 18 },
+  explanationTitle: { fontSize: 12, color: "#888", fontWeight: "700" },
+  explanationText: { fontSize: 13, color: "#CCC", lineHeight: 19 },
 });
 
 const catcherStyles = StyleSheet.create({
   wrap: { padding: 16, gap: 10 },
   header: { flexDirection: "row", alignItems: "center", gap: 8 },
   tag: { fontSize: 15, fontWeight: "800", color: "#FFD700", flex: 1 },
-  streakBadge: {
-    backgroundColor: "#333",
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-  },
+  streakBadge: { backgroundColor: "#333", paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 },
   streakText: { fontSize: 12, fontWeight: "700", color: "#FFF" },
-  scorePill: {
-    backgroundColor: "#FFD700",
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-  },
+  scorePill: { backgroundColor: "#FFD700", paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 },
   scoreText: { fontSize: 12, fontWeight: "800", color: "#000" },
   subtitle: { fontSize: 12, color: "#AAA", textAlign: "center", fontWeight: "500" },
-  timerTrack: {
-    height: 6,
-    backgroundColor: "#222",
-    borderRadius: 3,
-    overflow: "hidden",
-  },
+  timerRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  timerTrack: { flex: 1, height: 6, backgroundColor: "#222", borderRadius: 3, overflow: "hidden" },
   timerFill: { height: 6, borderRadius: 3 },
-  timerLabel: { fontSize: 12, color: "#888", textAlign: "right", fontWeight: "600" },
+  timerText: { fontSize: 13, color: "#FF9800", fontWeight: "700", minWidth: 34 },
   msgCard: {
     backgroundColor: "#1A1A2E",
     borderRadius: 16,
@@ -470,8 +570,10 @@ const catcherStyles = StyleSheet.create({
     borderColor: "#3A3A5E",
     minHeight: 80,
     justifyContent: "center",
+    gap: 8,
   },
-  msgText: { fontSize: 15, color: "#EEE", fontWeight: "600", lineHeight: 22, textAlign: "center" },
+  msgText: { fontSize: 16, color: "#EEE", fontWeight: "600", lineHeight: 24, textAlign: "center" },
+  revealText: { fontSize: 14, fontWeight: "800", textAlign: "center" },
   btnRow: { flexDirection: "row", gap: 12 },
   scamBtn: {
     flex: 1,
@@ -479,7 +581,7 @@ const catcherStyles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 2,
     borderColor: "#EF5350",
-    paddingVertical: 16,
+    paddingVertical: 18,
     alignItems: "center",
     gap: 4,
   },
@@ -489,41 +591,42 @@ const catcherStyles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 2,
     borderColor: "#4CAF50",
-    paddingVertical: 16,
+    paddingVertical: 18,
     alignItems: "center",
     gap: 4,
   },
-  btnEmoji: { fontSize: 28 },
-  btnLabel: { fontSize: 15, fontWeight: "800", color: "#FFF" },
+  btnEmoji: { fontSize: 30 },
+  btnLabel: { fontSize: 16, fontWeight: "800", color: "#FFF" },
   btnHint: { fontSize: 11, color: "#AAA", fontWeight: "500" },
-  historyRow: {
-    flexDirection: "row",
-    justifyContent: "center",
-    gap: 6,
-    marginTop: 4,
-  },
-  historyDot: { fontSize: 18 },
-  doneBox: {
-    padding: 24,
+  nextBtn: {
+    backgroundColor: "#1A1200",
+    borderRadius: 14,
+    borderWidth: 2,
+    borderColor: "#FFD700",
+    paddingVertical: 14,
     alignItems: "center",
-    gap: 10,
   },
-  doneEmoji: { fontSize: 52 },
-  doneTitle: { fontSize: 20, fontWeight: "800", color: "#FFD700", textAlign: "center" },
+  nextBtnText: { color: "#FFD700", fontSize: 16, fontWeight: "800" },
+  historyRow: { flexDirection: "row", justifyContent: "center", gap: 6 },
+  historyDot: { fontSize: 18 },
+  doneBox: { padding: 24, alignItems: "center", gap: 12 },
+  doneEmoji: { fontSize: 56 },
+  doneTitle: { fontSize: 18, fontWeight: "800", color: "#FFD700", textAlign: "center", lineHeight: 26 },
   doneScore: { fontSize: 15, color: "#AAA", fontWeight: "600" },
   answerRow: { flexDirection: "row", gap: 6 },
   answerDot: { fontSize: 22 },
   doneTip: {
+    backgroundColor: "#1A1000",
+    padding: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#FF980040",
+  },
+  doneTipText: {
     fontSize: 13,
     color: "#FF9800",
     fontWeight: "600",
     textAlign: "center",
-    lineHeight: 18,
-    backgroundColor: "#1A1000",
-    padding: 12,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: "#FF980040",
-    marginTop: 4,
+    lineHeight: 20,
   },
 });

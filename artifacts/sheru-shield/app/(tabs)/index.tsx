@@ -84,7 +84,7 @@ export default function ChatScreen() {
     addMessage({ type: "story", result });
     scrollToBottom();
 
-    const teachDelay = result.storyScenes.length * 1200 + 2000;
+    const teachDelay = result.storyScenes.length * 9000 + 2500;
     setTimeout(() => {
       addMessage({ type: "teach", result });
       scrollToBottom();

@@ -1,0 +1,169 @@
+Upgrade the existing “Sheru Shield AI 🐯” app by improving **learning (Sheru Pathshala) timing, voice narration, and game timing** for better user experience.
+
+---
+
+## 🎬 1. SHERU PATHSHALA (LEARNING VIDEO) IMPROVEMENTS
+
+### ⏱ TIMING CONTROL (VERY IMPORTANT)
+
+* Each learning scene must stay visible for **at least 8–10 seconds**
+* Entire learning experience should last **around 1.5 to 2 minutes**
+* Do NOT switch scenes too fast
+
+---
+
+### 👆 USER CONTROL
+
+Add buttons:
+
+* ⏭ Next
+* ⏮ Previous
+* ⏸ Pause
+* ▶️ Play
+
+---
+
+### 🤖 AUTO FLOW
+
+* If user does nothing → auto move to next scene after delay
+* After full video ends → automatically go to game
+
+---
+
+---
+
+## 🔊 2. VOICE NARRATION (FIX ISSUE)
+
+### 🎤 REQUIREMENTS:
+
+* Every scene MUST have voice narration
+* Voice should:
+
+  * Speak clearly in Hindi (or Hinglish)
+  * Be loud and audible
+  * Not cut off early
+
+---
+
+### ⚙️ IMPLEMENTATION:
+
+* Use `speechSynthesis`
+* Ensure:
+
+  * Previous speech stops before new one starts
+  * Volume = 1
+  * Rate = 0.9 (slower for clarity)
+
+---
+
+### 💡 Example:
+
+When scene appears:
+“Yeh ek OTP scam hai. Kabhi bhi OTP share mat karo.”
+
+---
+
+### ❗ FIX BUG:
+
+Before speaking new text:
+
+```javascript
+speechSynthesis.cancel();
+```
+
+---
+
+---
+
+## 🎮 3. GAME TIMING IMPROVEMENT
+
+### ⏱ TIME PER QUESTION
+
+* Each question must stay for:
+  👉 **Minimum 60 seconds**
+
+---
+
+### 👆 USER CONTROL
+
+Add:
+
+* ⏭ Next Question button
+* Timer countdown (optional)
+
+---
+
+### 🤖 AUTO FLOW
+
+* If user doesn’t answer:
+  → after 60 sec → auto move next
+
+---
+
+---
+
+## 🧠 4. GAME EXPERIENCE UPGRADE
+
+* Show question clearly
+* Add:
+
+  * Characters (🐯 Sheru reacting)
+  * Feedback animations
+
+---
+
+### 🎯 AFTER ANSWER:
+
+* Correct:
+  “Sheru proud of you! 🐯🎉”
+
+* Wrong:
+  “Oops! Dobara try karo 😅”
+
+---
+
+---
+
+## 🔄 5. SMOOTH FLOW (VERY IMPORTANT)
+
+Final sequence must be:
+
+1. Detection
+2. Sheru message
+3. Learning (2 min, slow, voice enabled)
+4. Game (slow, interactive)
+
+---
+
+---
+
+## ⚡ 6. PERFORMANCE FIXES
+
+Ensure:
+
+* No lag
+* No overlapping voice
+* No fast skipping
+* No broken buttons
+
+---
+
+---
+
+## 🎯 FINAL GOAL
+
+The app should feel like:
+
+* A **slow, understandable learning experience**
+* A **guided teaching system**
+* A **fun but controlled game**
+
+User should:
+
+* Understand clearly
+* Hear everything properly
+* Not feel rushed
+
+---
+
+Make sure all features work smoothly without errors.
