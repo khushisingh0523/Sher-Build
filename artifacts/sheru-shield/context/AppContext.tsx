@@ -35,7 +35,7 @@ export type MessageType =
   | { type: "risk"; result: AnalysisResult }
   | { type: "story"; result: AnalysisResult }
   | { type: "teach"; result: AnalysisResult }
-  | { type: "game"; result: AnalysisResult; id: string };
+  | { type: "game"; result: AnalysisResult };
 
 export interface ChatMessage {
   id: string;

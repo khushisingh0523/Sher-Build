@@ -23,12 +23,7 @@ const queryClient = new QueryClient();
 function RootLayoutNav() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen name="scan" options={{ headerShown: false }} />
-      <Stack.Screen name="voice" options={{ headerShown: false }} />
-      <Stack.Screen name="website" options={{ headerShown: false }} />
-      <Stack.Screen name="game" options={{ headerShown: false }} />
-      <Stack.Screen name="protection" options={{ headerShown: false }} />
+      <Stack.Screen name="(tabs)" />
     </Stack>
   );
 }
