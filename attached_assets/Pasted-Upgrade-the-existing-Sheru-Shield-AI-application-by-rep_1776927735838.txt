@@ -1,0 +1,179 @@
+Upgrade the existing “Sheru Shield AI 🐯” application by replacing the text-based learning section with a **video-like animated learning experience** and adding **interactive mini-games (not just quiz)**.
+
+---
+
+## 🎬 1. ANIMATED LEARNING VIDEO (VERY IMPORTANT)
+
+Instead of plain text, create a **fake animated video player experience using HTML, CSS, and JavaScript**.
+
+---
+
+### 💡 DESIGN:
+
+Create a “Learning Video Box” that looks like a video player:
+
+* Dark background
+* Play button ▶️
+* Progress bar
+* Animated scenes
+
+---
+
+### 🎭 ANIMATION STYLE:
+
+Use **step-by-step scenes (like slides)**:
+
+#### Scene 1:
+
+🕵️ Scammer sends message
+💬 “You won ₹50,000! Click now!”
+
+#### Scene 2:
+
+🧑 User confused
+💬 “Kya yeh real hai?”
+
+#### Scene 3:
+
+🐯 Sheru enters
+💬 “Arre ruk jao! Yeh scam hai!”
+
+#### Scene 4:
+
+⚠️ Result
+💬 “OTP share karoge toh paisa chala jayega”
+
+---
+
+### ⚙️ IMPLEMENTATION:
+
+* Use `setTimeout()` to switch scenes automatically
+* Use `fade-in / slide animation`
+* Show characters using emojis or simple icons
+* Add subtitles in Hindi + English
+
+---
+
+### 🎥 EXTRA:
+
+* Add fake controls:
+
+  * ▶️ Play
+  * ⏸ Pause
+* Add progress bar animation
+
+---
+
+## 🎮 2. MINI GAMES (NOT JUST QUIZ)
+
+After video ends → automatically show **game options**
+
+---
+
+### 🕹 GAME TYPE 1: “SCAM CATCHER”
+
+* Messages fall from top of screen
+* User clicks only scam messages
+* Score increases
+
+---
+
+### 🧠 GAME TYPE 2: “CHOOSE THE SAFE ACTION”
+
+Scenario:
+“You got OTP request”
+
+Options:
+
+* Share OTP ❌
+* Ignore message ✅
+* Call bank ✅
+
+---
+
+### ⚡ GAME TYPE 3: “DRAG & DROP”
+
+* Drag actions into:
+  SAFE ✅ or SCAM ❌ boxes
+
+---
+
+### 🎯 RULE:
+
+Game must be **based on the same scam shown in video**
+
+---
+
+## 🐯 3. CHARACTER ANIMATION
+
+* Use:
+
+  * 🐯 Sheru
+  * 🧑 User
+  * 🕵️ Scammer
+
+* Animate using:
+
+  * CSS bounce / slide / fade
+
+* Add speech bubbles
+
+---
+
+## 🎤 4. VOICE + SOUND
+
+* Add voice narration using speechSynthesis
+* Add small sound effects:
+
+  * alert sound
+  * click sound
+
+---
+
+## 🌐 5. BILINGUAL SUPPORT
+
+All scenes must show:
+
+* Hindi + English
+
+Example:
+“Yeh scam hai! This is a scam!”
+
+---
+
+## 🔄 6. FLOW (VERY IMPORTANT)
+
+After detection:
+
+1. Show Risk Meter
+2. Show Sheru message
+3. Start Animated Video
+4. Auto-play scenes
+5. End video
+6. Launch mini-game
+
+---
+
+## 🎨 7. UX REQUIREMENTS
+
+* Smooth animations
+* No lag
+* Mobile-friendly
+* Big buttons
+* Easy to understand
+
+---
+
+## ⚡ FINAL GOAL
+
+Make the learning feel like:
+
+* A short cartoon video 🎬
+* Followed by a fun game 🎮
+
+User should feel:
+👉 “I watched and learned, not just read”
+
+---
+
+Ensure everything integrates with existing Flask backend and works smoothly without errors.

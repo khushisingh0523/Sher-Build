@@ -154,7 +154,7 @@ export function ChatMessageRenderer({ message, onStoryDone }: Props) {
           <Text style={styles.sheruEmoji}>🐯</Text>
           <View style={styles.sheruBubble}>
             <Text style={styles.sheruName}>Sheru</Text>
-            <Text style={styles.sheruText}>Ab ek quick quiz! Kitna seekha? 🎮</Text>
+            <Text style={styles.sheruText}>Ab game time! Khelo aur seekho! 🎮🐯</Text>
             <View style={styles.cardInner}>
               <InlineMiniGame question={payload.result.gameQuestion} level={payload.result.level} />
             </View>
